@@ -1906,28 +1906,25 @@ nav>.nav-th button svg{width:16px;height:16px}
 .oc.nar .oc-fx{grid-template-columns:auto 80px}
 .oc.nar .oc-fx p{grid-column:1/-1}
 </style><style id="mtoc-css">
-/* телефон и планшет: оглавление кейса — свёрнутая плашка под шапкой */
-.cs-mt{display:none}
+/* телефон и планшет: разделы кейса — круглая кнопка внизу справа, по нажатию панель со списком; панель закрывается только крестиком */
+.cs-fab,.cs-fp{display:none}
 @media (max-width:1024px){
-.cs-mt{display:block;position:sticky;top:84px;z-index:15;margin:20px 0 28px;border-radius:18px;background:var(--card);transition:background .4s ease,box-shadow .3s}.cs-mt:before{content:"";position:absolute;left:-16px;right:-16px;top:-14px;height:40px;background:var(--bg);z-index:-1;pointer-events:none;transition:background .4s ease}.cs-mt:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--card);z-index:-1;transition:background .4s ease}
-.cs-mt.st{box-shadow:0 10px 24px -12px rgba(0,0,0,.18)}
-body.dark .cs-mt.st{box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
-.cs-mt-b{display:flex;align-items:center;gap:10px;width:100%;padding:14px 16px;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-.cs-mt-b>*{margin:0!important;padding:0!important;align-self:center!important;position:static!important;top:auto!important}.cs-mt-k{display:block!important;line-height:20px!important;flex:1;min-width:0;font-weight:500;color:var(--ink)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cs-mt-n{line-height:20px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.cs-mt-b svg{display:block;flex:none;margin:0!important;vertical-align:middle;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
-.cs-mt.op .cs-mt-b svg{transform:rotate(180deg)}
-.cs-mt-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
-.cs-mt.op .cs-mt-w{grid-template-rows:1fr}
-.cs-mt-l{overflow:hidden;min-height:0}.cs-mt.op .cs-mt-l{overflow-y:auto;max-height:calc(100vh - 180px);overscroll-behavior:contain}
-.cs-mt-l>div{display:flex;flex-direction:column;padding:0 12px 10px;border-top:1px solid transparent}
-.cs-mt.op .cs-mt-l>div{border-top-color:rgba(0,0,0,.06)}
-body.dark .cs-mt.op .cs-mt-l>div{border-top-color:rgba(255,255,255,.07)}
-.cs-mt-l a{display:block;padding:11px 4px;font-size:15px;line-height:1.3;color:var(--muted);text-decoration:none;transition:color .2s}
-.cs-mt-l a.on{color:var(--ink);font-weight:500}
-.cs-mt-l a:first-child{margin-top:6px}.cs-mt-l a.sub{font-size:14px;padding:8px 4px 8px 18px;position:relative}.cs-mt-l a.sub:before{content:"";position:absolute;left:5px;top:0;bottom:0;border-left:1px solid var(--line)}
+body.view-case .cs-fab{display:grid}
+.cs-fab{position:fixed;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;border:0;border-radius:50%;background:#111;color:#fff;place-items:center;cursor:pointer;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);transition:transform .25s ease,opacity .2s ease,background .3s;-webkit-tap-highlight-color:transparent}
+body.dark .cs-fab{background:#fff;color:#111}
+.cs-fab svg,.cs-fp-x svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cs-fab.hid{opacity:0;transform:scale(.6);pointer-events:none}
+body.view-case .cs-fp{display:flex}
+.cs-fp{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:41;flex-direction:column;align-items:flex-end;width:max-content;max-width:calc(100vw - 20px);max-height:calc(100dvh - 130px);padding:18px 22px 10px 32px;border-radius:30px;background:rgba(242,242,242,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 24px 60px -18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.04);transform-origin:calc(100% - 38px) calc(100% - 38px);opacity:0;transform:scale(.4);pointer-events:none;transition:opacity .2s ease,transform .32s cubic-bezier(.2,.9,.25,1.1)}
+body.dark .cs-fp{background:rgba(30,30,32,.97);box-shadow:0 24px 60px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06)}
+.cs-fp.op{opacity:1;transform:none;pointer-events:auto}
+.cs-fp-l{display:flex;flex-direction:column;align-items:flex-end;text-align:right;overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:2px 0}
+.cs-fp-l a{display:block;padding:8px 0;font-size:21px;line-height:1.25;letter-spacing:-.01em;color:var(--muted,#7a7a7a);text-decoration:none;transition:color .2s;-webkit-tap-highlight-color:transparent}
+.cs-fp-l a.on{color:var(--ink,#111);font-weight:500}
+.cs-fp-l a.sub{font-size:16px;padding:5px 0}
+.cs-fp-x{flex:none;margin:6px -12px 0 0;width:60px;height:60px;border:0;background:none;color:var(--ink,#111);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 }
-@media (max-width:680px){.cs-mt{top:72px;margin-top:16px}.cs-mt:before{left:-16px;right:-16px}}
+@media (prefers-reduced-motion:reduce){.cs-fab,.cs-fp{transition:none}}
 section.cs{overflow-x:clip}
 </style><style id="nav-top-css">
 /* Safari iOS 26: верхняя панель браузера прозрачная и висит над страницей, а шапка прилипает ниже неё — продлеваем фон шапки вверх, чтобы в щели не просвечивала страница */
@@ -2609,30 +2606,31 @@ rng.addEventListener("input",()=>calc());term.addEventListener("change",()=>calc
 calc(true);
 })})();
 </script><script id="mtoc-js">
-/* свёрнутое оглавление кейса на телефоне: копирует пункты бокового меню и следит за текущим разделом */
-(()=>{const chev='<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg>';
-document.querySelectorAll("section.cs").forEach(cs=>{
- const src=[...cs.querySelectorAll(".cs-side .cs-toc a")],main=cs.querySelector(".cs-main");if(!src.length||!main)return;
- const box=document.createElement("div");box.className="cs-mt";
- box.innerHTML='<button type="button" class="cs-mt-b" aria-expanded="false"><span class="cs-mt-k"></span><span class="cs-mt-n"></span>'+chev+'</button><div class="cs-mt-w"><div class="cs-mt-l"><div></div></div></div>';
- const btn=box.firstChild,list=box.querySelector(".cs-mt-l>div"),k=box.querySelector(".cs-mt-k"),n=box.querySelector(".cs-mt-n");
- const links=src.map(a=>{const c=document.createElement("a");c.href=a.getAttribute("href");c.innerHTML=a.innerHTML;if(a.closest(".cs-tsub"))c.className="sub";list.appendChild(c);return c});
- const back=main.querySelector(".cs-back");back?back.after(box):main.prepend(box);
- const open=v=>{box.classList.toggle("op",v);btn.setAttribute("aria-expanded",v)};
- const sync=()=>{let i=src.findIndex(a=>a.classList.contains("on"));if(i<0)i=0;k.innerHTML=src[i].innerHTML;n.textContent=(i+1)+"/"+src.length;links.forEach((c,j)=>c.classList.toggle("on",j===i))};
- btn.addEventListener("click",()=>open(!box.classList.contains("op")));
- links.forEach((c,i)=>c.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();open(false);
-  const el=document.getElementById(src[i].dataset.s);if(!el)return;const nav=document.querySelector("nav");
-  const tgt=()=>i===0?0:Math.max(0,el.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:64)+btn.offsetHeight+24));
+/* разделы кейса на телефоне: кнопка и панель; пункты берутся из бокового меню текущего кейса, текущий раздел подсвечивается */
+(()=>{
+ const fab=document.createElement("button");fab.type="button";fab.className="cs-fab";fab.setAttribute("aria-label","Разделы кейса");fab.setAttribute("aria-expanded","false");
+ fab.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 7h14M9 12h10M13 17h6"/></svg>';
+ const fp=document.createElement("div");fp.className="cs-fp";fp.setAttribute("role","dialog");fp.setAttribute("aria-label","Разделы кейса");
+ fp.innerHTML='<div class="cs-fp-l" role="navigation"></div><button type="button" class="cs-fp-x" aria-label="Закрыть разделы"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+ document.body.append(fab,fp);
+ const list=fp.querySelector(".cs-fp-l"),x=fp.querySelector(".cs-fp-x");let src=[],links=[],cur=null;
+ const open=v=>{fp.classList.toggle("op",v);fab.classList.toggle("hid",v);fab.setAttribute("aria-expanded",v);if(v){const a=list.querySelector("a.on");a&&a.scrollIntoView({block:"nearest"})}};
+ const sync=()=>{if(!src.length)return;let i=src.findIndex(a=>a.classList.contains("on"));if(i<0)i=0;links.forEach((c,j)=>c.classList.toggle("on",j===i))};
+ const build=()=>{const cs=[...document.querySelectorAll("section.cs")].find(s=>!s.hidden)||null;if(cs===cur)return;cur=cs;open(false);list.innerHTML="";src=cs?[...cs.querySelectorAll(".cs-side .cs-toc a")]:[];
+  links=src.map(a=>{const c=document.createElement("a");c.href=a.getAttribute("href");c.innerHTML=a.innerHTML;if(a.closest(".cs-tsub"))c.className="sub";list.appendChild(c);return c});sync()};
+ list.addEventListener("click",e=>{const c=e.target.closest("a");if(!c)return;e.preventDefault();e.stopPropagation();const i=links.indexOf(c);if(i<0)return;
+  const el=document.getElementById(src[i].dataset.s);if(!el)return;const nav=document.querySelector("nav");links.forEach(l=>l.classList.toggle("on",l===c));
+  const tgt=()=>i===0?0:Math.max(0,el.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:64)+16));
   scrollTo({top:tgt(),behavior:"smooth"});
   /* пока едем, выше догружаются картинки и страница растёт — доводим позицию, когда прокрутка остановится */
-  let last=-1,t=0;clearInterval(box._fix);box._fix=setInterval(()=>{t+=150;const y=scrollY;if(y===last){const d=tgt()-y;if(Math.abs(d)>3&&t<4000)scrollTo({top:tgt(),behavior:Math.abs(d)>400?"smooth":"auto"});else if(Math.abs(d)<=3||t>=4000)clearInterval(box._fix)}last=y},150);
-  ["wheel","touchstart"].forEach(ev=>addEventListener(ev,()=>clearInterval(box._fix),{once:true,passive:true}))}));
- document.addEventListener("click",e=>{if(!box.contains(e.target))open(false)});
- new MutationObserver(sync).observe(cs.querySelector(".cs-side .cs-toc"),{subtree:true,attributes:true,attributeFilter:["class"]});
- const stuck=()=>{if(cs.hidden)return;box.classList.toggle("st",box.getBoundingClientRect().top<=parseFloat(getComputedStyle(box).top)+1)};
- addEventListener("scroll",stuck,{passive:true});sync();
-});})();
+  let last=-1,t=0;clearInterval(fp._fix);fp._fix=setInterval(()=>{t+=150;const y=scrollY;if(y===last){const d=tgt()-y;if(Math.abs(d)>3&&t<4000)scrollTo({top:tgt(),behavior:Math.abs(d)>400?"smooth":"auto"});else clearInterval(fp._fix)}last=y},150);
+  ["wheel","touchstart"].forEach(ev=>addEventListener(ev,er=>{if(!fp.contains(er.target))clearInterval(fp._fix)},{once:true,passive:true}))});
+ fab.addEventListener("click",()=>open(true));x.addEventListener("click",()=>{open(false);fab.focus({preventScroll:true})});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&fp.classList.contains("op"))open(false)});
+ document.querySelectorAll("section.cs .cs-side .cs-toc").forEach(t=>new MutationObserver(sync).observe(t,{subtree:true,attributes:true,attributeFilter:["class"]}));
+ const mo=new MutationObserver(build);mo.observe(document.body,{attributes:true,attributeFilter:["class"]});document.querySelectorAll("section.cs").forEach(s=>mo.observe(s,{attributes:true,attributeFilter:["hidden"]}));
+ build();
+})();
 </script><script id="nav-links-js">
 /* навигация: ссылки шапки и возврат к списку кейсов */
 (()=>{
