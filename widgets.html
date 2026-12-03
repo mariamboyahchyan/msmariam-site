@@ -1962,6 +1962,20 @@ body.dark .to-top{background:#fff;color:#000}
 .to-top:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:1024px){.to-top{display:none}}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+</style><style id="home-mob-css">
+/* открытое меню в шапке перекрывает всё: прячем кнопку и панель разделов кейса, кнопку «Наверх» */
+body.menu-open .cs-fab,body.menu-open .cs-fp,body.menu-open .to-top{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+/* главная, одна колонка: сначала экраны кейса, потом текст о нём */
+@media (max-width:1239px){.tr-case>.tr-r{order:-1}}
+/* телефон: экраны вдвое крупнее, блок листается вбок пальцем */
+@media (max-width:820px){
+.tr-case>.tr-r{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tr-case>.tr-r::-webkit-scrollbar{display:none}
+.tr-case>.tr-r>.tr-ph{flex:none;width:200%}
+.tr-case>.tr-r{padding-right:0}.tr-case>.tr-r::after{content:"";flex:none;width:16px}
+.tr-sn{position:absolute;top:0;width:1px;height:1px;pointer-events:none}
+.tr-sn.a{left:0;scroll-snap-align:start}.tr-sn.b{left:50%;scroll-snap-align:center}.tr-sn.c{right:0;scroll-snap-align:end}
+}
 </style></head>
 <body class="view-case"><svg width="0" height="0" style="position:absolute"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <nav><b style="font-weight:600"><a class="nv" href="/">Мариам Бояхчян</a></b><div class="l"><b><a class="nv" href="/">Опыт работы</a></b><span><a class="nv" href="/about">Обо мне</a></span><span><a class="nv" href="/contacts">Контакты</a></span><span class="lng" style="display:flex;gap:18px;margin-left:28px;font-size:15px"><span style="color:#000;cursor:pointer">RU</span><span style="color:#b3b3b3;cursor:pointer">EN</span></span><div class="cs-theme nav-th" role="group" aria-label="Тема"><button data-th="light" class="on" aria-label="Светлая тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button data-th="dark" aria-label="Тёмная тема"><svg viewBox="0 0 24 24"><path class="f" d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button></div></div></nav>
@@ -2662,4 +2676,7 @@ calc(true);
  addEventListener("scroll",upd,{passive:true});addEventListener("popstate",()=>setTimeout(upd,50));addEventListener("hashchange",()=>setTimeout(upd,50));
  b.addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
 })();
+</script><script id="home-mob-js">
+/* точки «прилипания» при листании экранов кейса на телефоне: начало, середина, конец */
+document.querySelectorAll(".tr-case .tr-ph").forEach(p=>{["a","b","c"].forEach(k=>{const i=document.createElement("i");i.className="tr-sn "+k;i.setAttribute("aria-hidden","true");p.appendChild(i)})});
 </script><script>/* видео: загрузка при подходе прокрутки (build_site.py) */(()=>{if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;io.unobserve(v);v.preload="auto";if(v.readyState===0&&v.networkState===1&&v.paused)v.load()}),{rootMargin:"900px 0px"});document.querySelectorAll("video").forEach(v=>io.observe(v))})();</script></body></html>
