@@ -1929,6 +1929,9 @@ body.dark .cs-mt.op .cs-mt-l>div{border-top-color:rgba(255,255,255,.07)}
 }
 @media (max-width:680px){.cs-mt{top:72px;margin-top:16px}.cs-mt:before{left:-16px;right:-16px}}
 section.cs{overflow-x:clip}
+</style><style id="nav-top-css">
+/* Safari iOS 26: верхняя панель браузера прозрачная и висит над страницей, а шапка прилипает ниже неё — продлеваем фон шапки вверх, чтобы в щели не просвечивала страница */
+nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:inherit;pointer-events:none}
 </style></head>
 <body class="view-case"><svg width="0" height="0" style="position:absolute"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></svg>
 <nav><b style="font-weight:600">Мариам Бояхчян</b><div class="l"><b>Опыт работы</b><span>Обо мне</span><span>Контакты</span><span class="lng" style="display:flex;gap:18px;margin-left:28px;font-size:15px"><span style="color:#000;cursor:pointer">RU</span><span style="color:#b3b3b3;cursor:pointer">EN</span></span><div class="cs-theme nav-th" role="group" aria-label="Тема"><button data-th="light" class="on" aria-label="Светлая тема"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button data-th="dark" aria-label="Тёмная тема"><svg viewBox="0 0 24 24"><path class="f" d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg></button></div></div></nav>
